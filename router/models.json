@@ -1,0 +1,12 @@
+{
+  "routes": {
+    "code": "qwen2.5-coder:3b",
+    "general": "qwen3:4b",
+    "vision": "moondream",
+    "embedding": "nomic-embed-text",
+    "reasoning": "deepseek-r1:1.5b"
+  },
+  "tool_capable": [
+    "qwen3:4b"
+  ]
+}

@@ -1,0 +1,12 @@
+INFO:     Started server process [36632]
+INFO:     Waiting for application startup.
+2026-09-10 09:08:49,341 - agent.api - INFO - Starting up agentic RAG API...
+2026-09-10 09:08:49,452 - agent.db_utils - INFO - Database connection pool initialized
+2026-09-10 09:08:49,452 - agent.api - INFO - Database initialized
+2026-09-10 09:08:49,462 - agent.api - INFO - Graph database initialization deferred until graph use
+2026-09-10 09:08:49,462 - agent.api - INFO - Agentic RAG API startup complete (database=True, graph=False)
+2026-09-10 09:08:49,462 - agent.api - INFO - Network scope: bind_scope=loopback allowed_networks=[127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, ::1/128, fc00::/7, fe80::/10]; CORS origins: http://localhost:8058, http://127.0.0.1:8058, http://localhost:3000, http://127.0.0.1:3000, http://localhost:8000, http://127.0.0.1:8000, http://localhost:8060, http://127.0.0.1:8060
+2026-09-10 09:08:49,462 - agent.agent_egress - INFO - Agent egress scope: guard=True allow_file=C:\Users\Anshul Jangley\.openhands\egress\allow.json | LLM_BASE_URL=http://localhost:11434/v1 -> allowed | EMBEDDING_BASE_URL=http://localhost:11434/v1 -> allowed | NEO4J_URI=bolt://localhost:7687 -> allowed | DATABASE_URL=postgresql://postgres:postgres@localhost:5432/agentic_rag -> allowed
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8058 (Press CTRL+C to quit)
+2026-09-10 09:56:37,365 - httpx - INFO - HTTP Request: POST http://localhost:11434/v1/embeddings "HTTP/1.1 200 OK"

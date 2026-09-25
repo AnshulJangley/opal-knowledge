@@ -1,0 +1,21 @@
+{
+  "connections": {
+    "local": {
+      "name": "Local Ollama",
+      "base_url": "http://localhost:11434",
+      "kind": "ollama",
+      "enabled": true,
+      "discovered_models": [
+        "deepseek-r1:1.5b",
+        "moondream:latest",
+        "nomic-embed-text:latest",
+        "qwen2.5-coder:0.5b",
+        "qwen2.5-coder:3b",
+        "qwen3:4b",
+        "tinyllama:latest"
+      ],
+      "checked_at": "2026-09-24T18:44:20+00:00",
+      "error": null
+    }
+  }
+}

@@ -1,0 +1,14 @@
+2026-09-10 08:47:49,699 - router - INFO - AGNI model router starting on 127.0.0.1:8060 -> http://localhost:11434 (bind_scope=loopback allowed_networks=[127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, ::1/128, fc00::/7, fe80::/10])
+2026-09-10 08:47:49,748 - router - INFO - Audit writer ready (lock C:\Users\Anshul Jangley\.openhands\audit\ledger.jsonl.lock, pid 30012, tail seq 43)
+INFO:     Started server process [30012]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8060 (Press CTRL+C to quit)
+2026-09-10 10:01:08,541 - router - INFO - opal model router starting on 127.0.0.1:8060 -> http://localhost:11434 (bind_scope=loopback allowed_networks=[127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, ::1/128, fc00::/7, fe80::/10])
+2026-09-10 10:01:08,541 - router - INFO - Audit writer ready (lock C:\Users\Anshul Jangley\.openhands\audit\ledger.jsonl.lock, pid 19412, tail seq 44)
+INFO:     Started server process [19412]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8060 (Press CTRL+C to quit)
+2026-09-10 12:27:02,143 - httpx - INFO - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-09-11 00:39:52,479 - httpx - INFO - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"

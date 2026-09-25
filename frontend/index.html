@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101b1f" />
+    <title>Opal | Sovereign Knowledge Workbench</title>
+    <link rel="stylesheet" href="/assets/app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">O</span>
+          <div><strong>OPAL</strong><small>local intelligence desk</small></div>
+        </div>
+        <div class="privacy-status"><span></span><div><b>On premises</b><small>No external calls</small></div></div>
+        <nav class="nav" aria-label="Primary navigation">
+          <button class="nav-item active" data-tab="graph"><span>01</span> Knowledge graph</button>
+          <button class="nav-item" data-tab="documents"><span>02</span> Documents</button>
+          <a class="nav-item" href="http://localhost:8000/conversations"><span>03</span> Conversation</a>
+        </nav>
+        <div class="sidebar-foot"><small>LOCAL WORKBENCH</small><span>Agentic RAG / Graphiti</span><span>Neo4j + PostgreSQL</span></div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div><span class="eyebrow">SOVEREIGN KNOWLEDGE WORKBENCH</span><h1 id="page-title">See the relationships</h1></div>
+          <div class="health-pill"><i></i><span id="health-label">Checking local services</span></div>
+        </header>
+
+        <section class="tab-panel" id="tab-graph">
+          <div class="section-intro graph-heading"><span class="section-number">B</span><div><h2>Knowledge graph</h2><p>Explore entities and relationships extracted from your documents.</p></div><button class="secondary-button" id="refresh-graph">Refresh graph</button></div>
+            <div class="connection-brief" id="connection-brief" hidden><div class="connection-mark">↔</div><div><strong>Opal</strong><p>Conversation, documents and the knowledge graph in one app — all on this machine through the local API at <code>localhost:8058</code>.</p></div></div>
+          <div class="graph-layout"><div class="graph-stage"><div class="graph-toolbar"><label class="search-field"><span>⌕</span><input id="graph-search" placeholder="Search entities..." /></label><span class="graph-count" id="graph-count">Loading graph</span></div><svg id="graph-svg" viewBox="0 0 900 620" role="img" aria-label="Interactive knowledge graph"><g id="graph-world"></g></svg><div class="graph-hint">Drag nodes to rearrange · scroll to zoom · click to inspect</div></div><aside class="graph-rail"><div class="rail-label">FILTERS</div><div class="filter-list" id="type-filters"></div><div class="rail-label">SELECTED ENTITY</div><div class="entity-card empty" id="entity-card"><span class="entity-glyph">+</span><p>Select a node to inspect its connections.</p></div><button class="secondary-button full" id="reset-graph">Reset view</button></aside></div>
+        </section>
+
+        <section class="tab-panel" id="tab-documents">
+          <div class="section-intro"><span class="section-number">C</span><div><h2>Documents</h2><p>Read the source material behind your organization&apos;s answers.</p></div><button class="secondary-button" id="refresh-documents">Refresh documents</button></div>
+          <div class="documents-layout"><div class="document-list" id="document-list"><div class="loading">Loading documents...</div></div><article class="document-reader" id="document-reader"><div class="reader-empty"><span class="signal">+</span><h3>Select a document</h3><p>Its contents and metadata will appear here.</p></div></article></div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

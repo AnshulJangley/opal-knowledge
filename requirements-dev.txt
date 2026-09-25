@@ -1,0 +1,13 @@
+# Opal - test-only dependencies.
+#
+# Install on top of the runtime set:
+#     pip install -r requirements.txt -r requirements-dev.txt
+#
+# `cryptography` is intentionally NOT pinned here: it arrives as a runtime
+# dependency via PyJWT[crypto] in requirements.txt, and tests/agent/test_auth.py
+# (which generates an RSA keypair) uses that same install.
+
+-r requirements.txt
+
+pytest==8.4.1
+pytest-asyncio==1.0.0

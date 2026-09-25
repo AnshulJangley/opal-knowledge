@@ -1,0 +1,98 @@
+# opal local stack (air-gapped) — reference Docker Compose.
+#
+# Reproduces the two services the workbench actually runs today, plus the
+# Keycloak instance the identity roadmap calls for.
+#
+#   neo4j   neo4j:5.26-community      (as `docker run` today, name agentic-rag-neo4j)
+#   postgres pgvector/pgvector:pg16   (as `docker run` today, name agentic-rag-postgres)
+#   keycloak quay.io/keycloak/keycloak:26.1  (NEW — see OFFLINE_IMAGES.md to load it)
+#
+# IMPORTANT (offline): no `docker pull` happens on this box. Every `image:`
+# below must already exist in the local `docker images`. If you load Keycloak
+# under a different tag/registry path, either edit the `image:` here or retag it:
+#   docker tag <loaded-tag> quay.io/keycloak/keycloak:26.1
+#
+# The neo4j/postgres containers were started ad hoc and are NOT yet owned by
+# compose. `docker compose up` would conflict with the existing containers, so
+# either keep them as-is and start only Keycloak:
+#   docker compose up -d keycloak
+# or adopt the whole stack (moves both databases under compose control — only
+# do that once you know their current volume names so no data is orphaned).
+#
+# Secrets are read from the environment with dev defaults matching the repo's
+# .env (NEO4J_PASSWORD=local-development, postgres postgres/postgres). Set
+# KEYCLOAK_ADMIN_PASSWORD before real use.
+#
+# Every published port below is bound to 127.0.0.1. A bare "5432:5432" binds
+# 0.0.0.0 - every interface - which places these services outside the
+# network-scope policy in agent/netscope.py entirely, because that policy
+# guards the Python app, not the kernel's port publishing. Verified live via
+# `netstat`.
+#
+# NOTE: this file fixes the *declared* stack only. The containers running today
+# were started ad hoc with `docker run -p 5432:5432`, so they keep their
+# 0.0.0.0 binding until recreated - and recreating them is data-risky, because
+# they were started with no named volume. Capture the volume names or take a
+# dump first; see the "adopt the whole stack" note above.
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: agentic-rag-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: agentic_rag
+    ports:
+      # Loopback only - see the header note on 0.0.0.0 vs 127.0.0.1.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d agentic_rag"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  neo4j:
+    image: neo4j:5.26-community
+    container_name: agentic-rag-neo4j
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-local-development}
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    volumes:
+      - neo4j_data:/data
+
+  keycloak:
+    # Version must match the image the operator carries in offline (D1). 26.x
+    # uses KC_BOOTSTRAP_ADMIN_* for the first-run admin; older builds use
+    # KEYCLOAK_ADMIN / KEYCLOAK_ADMIN_PASSWORD — adjust if pinned elsewhere.
+    image: quay.io/keycloak/keycloak:26.1
+    container_name: agentic-rag-keycloak
+    command:
+      - start-dev
+      - --import-realm
+      - --http-port=8080
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-change-me}
+      # In-memory DB: the realm is disposable by design (see item 12). Switch
+      # to KC_DB=postgres + KC_DB_URL/… to persist across restarts.
+      KC_DB: dev-mem
+    ports:
+      # Loopback only: nobody should reach the admin console from the LAN. A
+      # separate SSO termination layer (oauth2-proxy/Traefik) is the component
+      # meant to face other hosts - that is B7, still undecided.
+      - "127.0.0.1:8080:8080"
+    volumes:
+      # Drop an exported realm JSON here to have it imported at first boot;
+      # provisioning normally runs through ./keycloak/provision.sh instead.
+      - ./keycloak/import:/opt/keycloak/data/import:ro
+    # NOTE: the official image's base lacks curl/bash, so a TCP healthcheck is
+    # not portable here; the router/agent gate on the token endpoint instead.
+
+volumes:
+  pg_data:
+  neo4j_data:

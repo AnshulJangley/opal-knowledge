@@ -1,0 +1,52 @@
+# Opal - runtime dependencies.
+#
+# Hand-curated: DIRECT dependencies only, pinned. This is deliberately NOT a
+# `pip freeze` dump. Transitive dependencies (anyio, httpcore, jiter, pytz,
+# tenacity, numpy, diskcache, ...) are resolved by pip and are not listed here.
+#
+# AIR-GAP NOTE - why `pydantic-ai-slim[openai]` and not `pydantic-ai`:
+# this stack talks to LOCAL OpenAI-compatible endpoints only (Ollama by
+# default). The full `pydantic-ai` package depends on
+# `pydantic-ai-slim[a2a,anthropic,bedrock,cli,cohere,evals,google,groq,mcp,
+# mistral,openai,vertexai]`, which installs the Anthropic, AWS Bedrock (boto3),
+# Cohere, Google/Vertex, Groq and Mistral SDKs. None of them are imported by
+# this codebase, and shipping cloud provider SDKs on an air-gapped box is both a
+# review liability and unnecessary install weight. `slim[openai]` provides the
+# core plus the single provider that is actually used - see agent/providers.py.
+#
+# Test-only dependencies live in requirements-dev.txt.
+#
+# ENCODING: UTF-8, no BOM. Do not re-save via PowerShell `>` redirection - it
+# writes UTF-16 LE, which `uv` cannot parse (the Electron desktop build runs
+# uv, so a UTF-16 file breaks packaging, not just pip).
+
+# --- Web API ----------------------------------------------------------------
+fastapi==0.115.13
+starlette==0.46.2
+uvicorn==0.34.3
+# python-multipart is not imported directly; FastAPI requires it at runtime for
+# the UploadFile document-ingest endpoints in agent/api.py.
+python-multipart==0.0.20
+pydantic==2.11.7
+
+# --- Data stores ------------------------------------------------------------
+asyncpg==0.30.0
+neo4j==5.28.1
+
+# --- LLM / agent / knowledge graph ------------------------------------------
+# slim[openai] = core + the OpenAI-compatible provider only. See air-gap note.
+pydantic-ai-slim[openai]==0.3.2
+openai==1.90.0
+graphiti-core==0.12.4
+
+# --- HTTP clients -----------------------------------------------------------
+httpx==0.28.1
+aiohttp==3.12.13
+
+# --- Config / auth / parsing ------------------------------------------------
+python-dotenv==1.1.0
+# The [crypto] extra is REQUIRED, not optional: agent/auth.py verifies Keycloak
+# tokens through PyJWKClient (RS256), and PyJWT cannot do RSA without
+# `cryptography`. Without it, OIDC mode fails at token validation.
+PyJWT[crypto]==2.10.1
+PyYAML==6.0.2
